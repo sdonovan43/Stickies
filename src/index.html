@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Stickies - Digital Sticky Notes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Application Header -->
+        <header class="app-header">
+            <h1>Stickies</h1>
+            <div class="header-controls">
+                <button id="new-note-btn" class="btn btn-primary">New Note</button>
+                <button id="settings-btn" class="btn btn-secondary">Settings</button>
+            </div>
+        </header>
+
+        <!-- Notes Container -->
+        <div id="notes-container" class="notes-container">
+            <!-- Notes will be dynamically added here -->
+        </div>
+
+        <!-- New Note Modal -->
+        <div id="new-note-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Create New Note</h2>
+                <div class="form-group">
+                    <label for="note-title">Title</label>
+                    <input type="text" id="note-title" placeholder="Note title">
+                </div>
+                <div class="form-group">
+                    <label for="note-color">Color</label>
+                    <select id="note-color">
+                        <option value="#FFD700">Yellow</option>
+                        <option value="#FFA500">Orange</option>
+                        <option value="#FF6347">Red</option>
+                        <option value="#98FB98">Green</option>
+                        <option value="#87CEEB">Blue</option>
+                        <option value="#DDA0DD">Purple</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="note-size">Size</label>
+                    <select id="note-size">
+                        <option value="small">Small</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="large">Large</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button id="cancel-note-btn" class="btn btn-secondary">Cancel</button>
+                    <button id="create-note-btn" class="btn btn-primary">Create Note</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Settings</h2>
+                <div class="form-group">
+                    <label for="theme-select">Theme</label>
+                    <select id="theme-select">
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="font-size">Font Size</label>
+                    <input type="range" id="font-size" min="10" max="24" value="14">
+                    <span id="font-size-value">14px</span>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="show-grid"> Show Grid
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button id="save-settings-btn" class="btn btn-primary">Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

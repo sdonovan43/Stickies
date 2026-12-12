@@ -1,0 +1,30 @@
+{
+  "name": "stickies",
+  "version": "1.0.0",
+  "description": "A cross-platform sticky notes application with rich text editing, timers, alarms, and task management",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron src/main.js",
+    "dev": "electron src/main.js",
+    "build": "electron-builder"
+  },
+  "keywords": [
+    "sticky",
+    "notes",
+    "productivity",
+    "task",
+    "timer",
+    "alarm"
+  ],
+  "author": "Sticky Notes Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron-builder": "^24.0.0"
+  },
+  "dependencies": {
+    "electron": "^45.7.0",
+    "electron-store": "^8.1.0",
+    "moment": "^2.29.4",
+    "uuid": "^9.0.0"
+  }
+}
