@@ -112,28 +112,14 @@ async function createNewNote() {
     // Get a random pastel color
     const randomColor = pastelColors[Math.floor(Math.random() * pastelColors.length)];
     
-    // Calculate offset position for new note
-    let newX = 100;
-    let newY = 100;
-    
-    if (notes.length > 0) {
-        // Get the last note's position
-        const lastNote = notes[notes.length - 1];
-        
-        // Calculate offset - 20px spacing between notes
-        newX = lastNote.position.x + 20;
-        newY = lastNote.position.y + 20;
-        
-        // Ensure we don't go off-screen
-        const { screen } = require('electron');
-        const primaryDisplay = screen.getPrimaryDisplay();
-        const { width, height } = primaryDisplay.size;
-        
-        // If the new position would go off-screen, reset to starting position
-        if (newX > width - 200 || newY > height - 200) {
-            newX = 100;
-            newY = 100;
-        }
+    // Get the position for the new note from main process
+    let newPosition;
+    try {
+        newPosition = await ipcRenderer.invoke('get-new-note-position', notes);
+    } catch (error) {
+        console.error('Error getting new note position:', error);
+        // Fallback to default position
+        newPosition = { x: 100, y: 100 };
     }
     
     const note = {
@@ -142,7 +128,7 @@ async function createNewNote() {
         content: '',
         color: randomColor,
         size: 'medium',
-        position: { x: newX, y: newY },
+        position: newPosition,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
     };
