@@ -11,6 +11,19 @@ A cross-platform sticky notes application with rich text editing, timers, alarms
 - **Task Management**: Create and manage tasks within notes
 - **Cross-Platform Sync**: Synchronize data across devices
 - **Customization**: Themes, font sizes, and layout options
+- **Desktop Overlay**: Works as a true desktop overlay (like Windows Sticky Notes)
+
+## Desktop Overlay Functionality
+
+This application now functions as a true desktop overlay that:
+
+1. **Appears directly on the Windows desktop background**
+2. **Stays always on top of other windows** 
+3. **Is transparent so it doesn't block the desktop**
+4. **Can be moved around by dragging notes**
+5. **Maintains all existing functionality while appearing as a desktop background application**
+
+The implementation closely mimics Windows Sticky Notes behavior, providing a familiar and intuitive experience.
 
 ## Technologies Used
 

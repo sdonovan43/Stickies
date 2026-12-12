@@ -19,10 +19,10 @@
   "author": "Sticky Notes Team",
   "license": "MIT",
   "devDependencies": {
+    "electron": "^45.7.0",
     "electron-builder": "^24.0.0"
   },
   "dependencies": {
-    "electron": "^45.7.0",
     "electron-store": "^8.1.0",
     "moment": "^2.29.4",
     "uuid": "^9.0.0"

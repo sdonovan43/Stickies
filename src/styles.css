@@ -11,6 +11,10 @@ body {
     overflow: hidden;
     height: 100vh;
     width: 100vw;
+    /* Make sure body doesn't interfere with overlay */
+    position: fixed;
+    top: 0;
+    left: 0;
 }
 
 #app {
@@ -33,6 +37,8 @@ body {
     align-items: center;
     z-index: 1000;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    /* Make header transparent for overlay effect */
+    background-color: rgba(255, 255, 255, 0.85);
 }
 
 .app-header h1 {
@@ -98,6 +104,8 @@ body {
     /* Removed user-select: none; which was preventing contentEditable from working */
     transition: box-shadow 0.2s ease;
     border: 1px solid rgba(0, 0, 0, 0.1);
+    /* Ensure notes appear properly in overlay */
+    z-index: 500;
 }
 
 .note:hover {

@@ -9,17 +9,29 @@ const store = new Store();
 // Create the main window
 function createWindow() {
   const mainWindow = new BrowserWindow({
-    width: 800,
-    height: 600,
+    width: 1200,
+    height: 800,
     webPreferences: {
       nodeIntegration: true,
       contextIsolation: false,
       enableRemoteModule: true
     },
-    frame: false, // Remove default window frame for custom styling
+    frame: false, // No window frame for desktop overlay
     transparent: true, // Make window transparent
-    backgroundColor: '#00000000', // Transparent background
-    alwaysOnTop: true // Keep window on top
+    backgroundColor: '#00000000', // Fully transparent background
+    alwaysOnTop: true, // Keep window on top of all others
+    skipTaskbar: true, // Don't show in taskbar
+    autoHideMenuBar: true,
+    resizable: false, // Make non-resizable for desktop overlay
+    minimizable: false, // Make non-minimizable
+    maximizable: false, // Make non-maximizable
+    fullscreenable: false, // Disable fullscreen
+    webSecurity: false, // Allow local file access
+    // Additional options for true desktop overlay behavior
+    hasShadow: false, // Remove window shadow for cleaner look
+    thickFrame: false, // No thick frame for overlay
+    // For Windows-specific overlay behavior
+    acceptFirstMouse: true // Allow clicking through the window to focus underlying apps
   });
 
   // Load the index.html file
@@ -29,6 +41,14 @@ function createWindow() {
   if (process.env.NODE_ENV === 'development') {
     mainWindow.webContents.openDevTools();
   }
+  
+  // Ensure the window stays on top even when other apps are focused
+  mainWindow.on('blur', () => {
+    // Re-focus the window to maintain always-on-top behavior
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.focus();
+    }
+  });
 }
 
 // Initialize application
