@@ -51,7 +51,8 @@ stickies/
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/stickies.git
+git clone https://github.com/sdonovan43/Stickies.git
+cd Stickies
 ```
 
 2. Navigate to the project directory:
